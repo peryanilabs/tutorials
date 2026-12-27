@@ -30,3 +30,9 @@ Then visit `http://localhost:8000`.
 - GitHub Pages compatible: relative paths, static files only.
 - No server-side code, database, login, or payment functionality.
 - Search and category filters run in the browser.
+
+
+## VU assignment guidance demo
+- `assignments.html` contains an expandable Virtual University study tree.
+- `assignment.html` is a sample topic guidance page loaded with URL parameters.
+- Replace the sample course codes, assignment names and demo explanations with verified course material before publishing.

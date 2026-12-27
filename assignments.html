@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Virtual University assignment guidance and study resources from Peryani Labs.">
+  <title>VU Assignment Guidance | Peryani Labs</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="assignment-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Peryani<span class="brand-light">Labs</span><small>LEARN • BUILD • GROW</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav"><a href="index.html#courses">Courses</a><a href="assignments.html" class="nav-current">VU Assignments</a><a href="index.html#paths">Learning paths</a><a href="index.html#about">About</a></nav>
+  </header>
+  <main class="assignment-main">
+    <div class="assignment-intro">
+      <div class="eyebrow">STUDENT RESOURCE CENTRE / VIRTUAL UNIVERSITY</div>
+      <h1>Find guidance.<br><em>One step at a time.</em></h1>
+      <p>Browse university courses and assignments using the expandable study tree. Select an assignment to open its guidance page.</p>
+    </div>
+    <div class="assignment-workspace">
+      <aside class="tree-panel">
+        <div class="tree-heading"><div><span class="eyebrow">STUDY NAVIGATION</span><h2>VU Explorer</h2></div><span class="tree-icon">⌘</span></div>
+        <div class="tree-search"><span>⌕</span><input id="treeSearch" type="search" placeholder="Find a course or assignment..." aria-label="Find a course or assignment"></div>
+        <div class="tree" id="studyTree">
+          <details open class="tree-node root-node">
+            <summary><span class="tree-symbol">▦</span><span>Virtual University (VU)</span></summary>
+            <details open class="tree-node">
+              <summary><span class="tree-symbol">▤</span><span>Courses</span></summary>
+              <details open class="tree-node">
+                <summary><span class="tree-symbol course-symbol">M</span><span><b>MTH202</b><small>Statistics and Probability <i>Sample course</i></small></span></summary>
+                <details open class="tree-node">
+                  <summary><span class="tree-symbol assignment-symbol">A1</span><span><b>Assignment 1</b><small>Descriptive statistics <i>Sample</i></small></span></summary>
+                  <a class="tree-leaf active" href="assignment.html?course=MTH202&assignment=1&topic=variance"><span>∑</span> Variance – guidance <span class="leaf-arrow">↗</span></a>
+                  <a class="tree-leaf" href="assignment.html?course=MTH202&assignment=1&topic=standard-deviation"><span>∑</span> Standard deviation <span class="leaf-arrow">↗</span></a>
+                  <a class="tree-leaf" href="assignment.html?course=MTH202&assignment=1&topic=mean"><span>∑</span> Mean and deviations <span class="leaf-arrow">↗</span></a>
+                </details>
+                <details class="tree-node">
+                  <summary><span class="tree-symbol assignment-symbol">A2</span><span><b>Assignment 2</b><small>Probability basics <i>Placeholder</i></small></span></summary>
+                  <a class="tree-leaf" href="assignment.html?course=MTH202&assignment=2&topic=probability"><span>∑</span> Probability – guidance <span class="leaf-arrow">↗</span></a>
+                </details>
+              </details>
+              <details class="tree-node">
+                <summary><span class="tree-symbol course-symbol">C</span><span><b>CS401</b><small>Computer Architecture <i>Sample course</i></small></span></summary>
+                <details class="tree-node">
+                  <summary><span class="tree-symbol assignment-symbol">A1</span><span><b>Assignment 1</b><small>Sample assignment</small></span></summary>
+                  <a class="tree-leaf" href="assignment.html?course=CS401&assignment=1&topic=overview"><span>▧</span> Assignment overview <span class="leaf-arrow">↗</span></a>
+                </details>
+              </details>
+            </details>
+          </details>
+        </div>
+        <p class="tree-note">Demo structure: replace sample course codes, assignment titles and topics with your own verified VU material.</p>
+      </aside>
+      <section class="assignment-welcome">
+        <div class="welcome-art"><div class="welcome-orbit"></div><span>∑</span><small>LEARN • UNDERSTAND • PRACTICE</small></div>
+        <div class="eyebrow">YOUR STUDY SPACE</div>
+        <h2>Choose an item<br>from the <em>study tree.</em></h2>
+        <p>Expand a course, open an assignment, and select a topic. Each selection takes you to a focused guidance page with explanations, worked examples and practice prompts.</p>
+        <div class="welcome-steps"><span><b>01</b> Select a course</span><span><b>02</b> Open an assignment</span><span><b>03</b> Choose a topic</span></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">P</span><span>Peryani<span class="brand-light">Labs</span><small>LEARN • BUILD • GROW</small></span></a><p>Demo student resources • © <span id="year"></span> Peryani Labs.</p><div><a href="index.html">Home</a><a href="index.html#about">About</a></div></footer>
+  <script src="assets/assignments.js"></script>
+</body></html>

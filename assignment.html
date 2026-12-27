@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sample assignment guidance page from Peryani Labs.">
+  <title>Assignment Guidance | Peryani Labs</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="assignment-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Peryani<span class="brand-light">Labs</span><small>LEARN • BUILD • GROW</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav"><a href="index.html#courses">Courses</a><a href="assignments.html" class="nav-current">VU Assignments</a><a href="index.html#paths">Learning paths</a><a href="index.html#about">About</a></nav>
+  </header>
+  <main class="assignment-main detail-main">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="assignments.html">VU</a><span>/</span><a href="assignments.html">Courses</a><span>/</span><span id="crumbCourse">MTH202</span><span>/</span><span id="crumbAssignment">Assignment 1</span></div>
+    <div class="detail-layout">
+      <aside class="detail-sidebar">
+        <a class="back-tree" href="assignments.html">← Back to study tree</a>
+        <div class="sidebar-course"><span class="tree-symbol course-symbol">M</span><div><b id="sideCourse">MTH202</b><small>Statistics and Probability</small></div></div>
+        <div class="sidebar-label">ASSIGNMENT CONTENT</div>
+        <a class="sidebar-topic selected" href="#overview">Overview</a>
+        <a class="sidebar-topic" href="#concept">Key concept</a>
+        <a class="sidebar-topic" href="#worked-example">Worked example</a>
+        <a class="sidebar-topic" href="#practice">Practice checklist</a>
+      </aside>
+      <article class="assignment-content">
+        <div class="eyebrow">VIRTUAL UNIVERSITY / <span id="detailCourseLabel">MTH202</span></div>
+        <div class="detail-title-row"><div><span class="assignment-tag" id="detailAssignmentLabel">ASSIGNMENT 1</span><h1 id="detailTitle">Understanding Variance</h1><p id="detailSubtitle">A guided sample page for learning the idea of variance and how to approach a related assignment question.</p></div><div class="detail-symbol">∑</div></div>
+        <div class="demo-alert"><b>Sample guidance page</b><span>This is dummy educational content, not an official VU answer key or a statement of current assignment requirements. Always follow your actual VU handout.</span></div>
+        <section class="guide-section" id="overview"><div class="section-kicker">01 / OVERVIEW</div><h2>What should you understand?</h2><p>Variance describes how spread out a set of values is around its mean. A small variance means values tend to stay close to the mean; a larger variance means they are more spread out.</p><div class="concept-chips"><span>Mean</span><span>Deviation</span><span>Squared difference</span><span>Average</span></div></section>
+        <section class="guide-section" id="concept"><div class="section-kicker">02 / KEY CONCEPT</div><h2>How variance is calculated</h2><p>For a population, calculate the mean, subtract it from each value, square each difference, and average those squared differences.</p><div class="formula-card"><span>POPULATION VARIANCE</span><strong>σ² = Σ(x − μ)² / N</strong><small>For a sample, the usual sample variance formula divides by n − 1.</small></div><div class="guide-tip"><b>Remember</b><p>Variance uses squared units. Standard deviation is the square root of variance and is expressed in the original unit.</p></div></section>
+        <section class="guide-section" id="worked-example"><div class="section-kicker">03 / WORKED EXAMPLE</div><h2>Small illustrative dataset</h2><p>Suppose the values are 2, 4 and 6.</p><div class="example-table"><div><span>Values</span><b>2, 4, 6</b></div><div><span>Mean</span><b>(2 + 4 + 6) ÷ 3 = 4</b></div><div><span>Deviations</span><b>−2, 0, +2</b></div><div><span>Squared deviations</span><b>4, 0, 4</b></div><div class="example-result"><span>Population variance</span><b>(4 + 0 + 4) ÷ 3 = 2.67</b></div></div><p class="muted-text">This example demonstrates the method only. Use the dataset and variance convention specified in your actual question.</p></section>
+        <section class="guide-section" id="practice"><div class="section-kicker">04 / PRACTICE CHECKLIST</div><h2>Before submitting your work</h2><ul class="practice-list"><li>Identify whether the question asks for population or sample variance.</li><li>Calculate the mean carefully.</li><li>Show each deviation and its square.</li><li>Use the correct denominator.</li><li>Include calculation steps and a brief interpretation in your own words.</li></ul></section>
+        <div class="detail-footer-nav"><a href="assignments.html">← Browse other assignments</a><a href="#overview">Back to top ↑</a></div>
+      </article>
+    </div>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">P</span><span>Peryani<span class="brand-light">Labs</span><small>LEARN • BUILD • GROW</small></span></a><p>Study resources • © <span id="year"></span> Peryani Labs.</p><div><a href="assignments.html">VU Assignments</a><a href="index.html">Home</a></div></footer>
+  <script src="assets/assignment.js"></script>
+</body></html>
