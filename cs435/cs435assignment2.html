@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS435 Assignment 02 Solution</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    line-height: 1.6;
+    color: #222;
+  }
+  h1, h2, .subtitle {
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    color: #333;
+    margin: 2px 0;
+  }
+  hr {
+    border: 1px solid #1a3a5c;
+    margin: 20px 0;
+  }
+  h3 {
+    color: #1a3a5c;
+    margin-top: 25px;
+  }
+  .calc {
+    margin-left: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  th, td {
+    border: 1px solid #888;
+    padding: 10px;
+  }
+  th {
+    background-color: #1a3a5c;
+    color: white;
+    text-align: center;
+  }
+  td:nth-child(3), td:nth-child(4) {
+    text-align: center;
+  }
+  .total {
+    background-color: #dbe8f5;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<h1>This is only for guidance do it by you own wording otherwise you will get 0 marks </h1>
+<h1>CS435 - Cloud Computing</h1>
+<p class="subtitle">Assignment # 02 | Fall 2026</p>
+<p class="subtitle">
+  Solution: One-Year Total Cost of Ownership (TCO) of PaaS Environment<br>
+  NexaTech Solutions
+</p>
+
+<hr>
+
+<h3>Given Scenario</h3>
+<p>
+  NexaTech Solutions has 24 employees, including 6 developers and 1 DevOps engineer.
+  The company runs its business applications on a cloud Platform as a Service (PaaS).
+  Only the PaaS-related costs specified in the assignment are considered.
+</p>
+<p class="calc"><b>Total Year 1 TCO = A + B + C + D</b></p>
+
+<h3>Category A: Platform Subscription (Fixed Costs)</h3>
+<p class="calc">PaaS Standard Instances: 12 × 5,000 = <b>60,000 PKR / month</b></p>
+<p class="calc">Production PaaS SQL Database: 1 × 8,000 = <b>8,000 PKR / month</b></p>
+<p class="calc">Monitoring Tool Add-on: 1 × 7,000 = <b>7,000 PKR / month</b></p>
+<p class="calc">Monthly Subtotal A = 60,000 + 8,000 + 7,000 = <b>75,000 PKR</b></p>
+<p class="calc">Annual Subtotal A = 75,000 × 12 = <b>900,000 PKR</b></p>
+
+<h3>Category B: Operational Usage (Variable Costs)</h3>
+<p class="calc">Egress / Data Transfer: 1,500 GB × 4 PKR = <b>6,000 PKR / month</b></p>
+<p class="calc">Blob / File Storage: 600 GB × 10 PKR = <b>6,000 PKR / month</b></p>
+<p class="calc">Monthly Subtotal B = 6,000 + 6,000 = <b>12,000 PKR</b></p>
+<p class="calc">Annual Subtotal B = 12,000 × 12 = <b>144,000 PKR</b></p>
+
+<h3>Category C: Internal Labor (DevOps Management)</h3>
+<p class="calc">DevOps Engineer: 8 hours per week, Hourly Rate: 600 PKR per hour, 52 weeks per year.</p>
+<p class="calc">Annual Hours = 8 × 52 = <b>416 hours</b></p>
+<p class="calc">Subtotal C = 416 × 600 = <b>249,600 PKR per year</b></p>
+
+<h3>Category D: Backup and Disaster Recovery</h3>
+<p class="calc">Automated Backup Add-on = 8% of Annual Platform Subscription Cost (Subtotal A)</p>
+<p class="calc">Subtotal D = 8% × 900,000 = 0.08 × 900,000 = <b>72,000 PKR per year</b></p>
+
+<h3>Final Calculation</h3>
+<p class="calc">Total Year 1 TCO = A + B + C + D</p>
+<p class="calc">= 900,000 + 144,000 + 249,600 + 72,000</p>
+<p class="calc">= <b>1,365,600 PKR</b></p>
+
+<h3>Summary Table</h3>
+<table>
+  <tr>
+    <th>Category</th>
+    <th>Required Calculation</th>
+    <th>Monthly Cost (PKR)</th>
+    <th>Annual Cost (PKR)</th>
+  </tr>
+  <tr>
+    <td>A: Subscription</td>
+    <td>Instances + database + monitoring add-on</td>
+    <td>75,000</td>
+    <td>900,000</td>
+  </tr>
+  <tr>
+    <td>B: Usage</td>
+    <td>Data transfer + storage</td>
+    <td>12,000</td>
+    <td>144,000</td>
+  </tr>
+  <tr>
+    <td>C: DevOps Labor</td>
+    <td>Annual hours × hourly rate</td>
+    <td>N/A</td>
+    <td>249,600</td>
+  </tr>
+  <tr>
+    <td>D: Backup</td>
+    <td>8% × annual Subtotal A</td>
+    <td>N/A</td>
+    <td>72,000</td>
+  </tr>
+  <tr class="total">
+    <td>Total Year 1 TCO</td>
+    <td>A + B + C + D</td>
+    <td>N/A</td>
+    <td>1,365,600</td>
+  </tr>
+</table>
+
+<p>
+  <b>Conclusion:</b> The total cost for operating NexaTech Solutions' PaaS
+  environment for one year is <b>PKR 1,365,600</b>. The largest share is the
+  platform subscription (PKR 900,000), followed by DevOps labor (PKR 249,600),
+  operational usage (PKR 144,000), and backup and disaster recovery (PKR 72,000).
+</p>
+
+</body>
+</html>

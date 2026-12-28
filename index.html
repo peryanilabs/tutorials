@@ -15,10 +15,76 @@
       <span class="brand-mark">P</span><span>Peryani<span class="brand-light">Labs</span><small>LEARN • BUILD • GROW</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav" id="mainNav">
-      <a href="#courses">Courses</a><a href="assignments.html">VU Assignments</a><a href="#paths">Learning paths</a><a href="#about">About</a>
-      <a class="nav-cta" href="#courses">Start learning <span>↗</span></a>
-    </nav>
+  
+
+<nav class="nav" id="mainNav">
+    <a href="index.html#courses">Courses</a>
+
+    <div class="nav-dropdown">
+        <button class="nav-drop-btn" type="button" aria-expanded="false">
+            VU Assignments <span>▾</span>
+        </button>
+
+        <div class="dropdown-menu">
+
+            <div class="submenu">
+                <button class="submenu-toggle" type="button" aria-expanded="false">
+                    VU – Virtual University <span>›</span>
+                </button>
+
+                <div class="submenu-content">
+
+                    <div class="submenu">
+                        <button class="submenu-toggle" type="button" aria-expanded="false">
+                            Courses <span>›</span>
+                        </button>
+
+                        <div class="submenu-content">
+
+                            <div class="submenu">
+                                <button class="submenu-toggle" type="button" aria-expanded="false">
+                                    CS401 – Computer Architecture <span>›</span>
+                                </button>
+
+                                <div class="submenu-content">
+                                    <a href="assignment.html?course=CS401&assignment=1&topic=overview">
+                                        Assignment 1
+                                    </a>
+                                    <a href="assignment.html?course=CS401&assignment=2&topic=overview">
+                                        Assignment 2
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="submenu">
+                                <button class="submenu-toggle" type="button" aria-expanded="false">
+                                    MTH202 – Statistics <span>›</span>
+                                </button>
+
+                                <div class="submenu-content">
+                                    <a href="assignment.html?course=MTH202&assignment=1&topic=variance">
+                                        Assignment 1 – Variance
+                                    </a>
+                                    <a href="assignment.html?course=MTH202&assignment=2&topic=probability">
+                                        Assignment 2 – Probability
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <a href="index.html#paths">Learning Paths</a>
+    <a href="index.html#about">About</a>
+</nav>
+
+
   </header>
 
   <main>

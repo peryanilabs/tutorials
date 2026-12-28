@@ -23,3 +23,171 @@
 @media(max-width:1200px){.assignment-main{margin:0 5.5%}}
 @media(max-width:850px){.assignment-workspace{grid-template-columns:1fr}.assignment-welcome{min-height:0;padding:32px}.detail-layout{grid-template-columns:1fr}.detail-sidebar{position:relative;top:auto}.assignment-content{padding:28px}}
 @media(max-width:600px){.assignment-main{padding:40px 0 65px;margin:0 6%}.assignment-intro h1{font-size:39px}.tree-panel{padding:17px 12px}.assignment-welcome{padding:23px}.welcome-art{height:140px}.assignment-welcome h2{font-size:29px}.assignment-content{padding:22px 18px}.detail-title-row h1{font-size:28px}.detail-symbol{width:54px;height:54px;flex-basis:54px;font-size:27px}.formula-card strong{font-size:21px}.example-table div{font-size:10px}.detail-footer-nav{flex-direction:column}}
+
+
+/* =========================================
+   VU NESTED NAVIGATION
+========================================= */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-drop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-drop-btn span {
+    font-size: 11px;
+}
+
+/* Dropdown panels */
+
+.dropdown-menu,
+.submenu-content {
+    display: none;
+    position: absolute;
+    min-width: 250px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+    z-index: 9999;
+}
+
+.dropdown-menu {
+    top: 100%;
+    left: 0;
+}
+
+.submenu {
+    position: relative;
+}
+
+.submenu-content {
+    top: 0;
+    left: 100%;
+}
+
+/* Parent menu buttons and final links */
+
+.dropdown-menu a,
+.submenu-content a,
+.submenu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 15px;
+    border: 0;
+    background: transparent;
+    color: #333;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dropdown-menu a:hover,
+.submenu-content a:hover,
+.submenu-toggle:hover {
+    background: #f2efff;
+    color: #7055d9;
+}
+
+/* Desktop navigation */
+
+@media (min-width: 601px) {
+
+    .site-header,
+    .nav,
+    .nav-dropdown {
+        overflow: visible;
+    }
+
+    .nav-dropdown:hover > .dropdown-menu,
+    .nav-dropdown:focus-within > .dropdown-menu,
+    .nav-dropdown.open > .dropdown-menu {
+        display: block;
+    }
+
+    .submenu:hover > .submenu-content,
+    .submenu:focus-within > .submenu-content,
+    .submenu.open > .submenu-content {
+        display: block;
+    }
+
+    /* Automatically position overflowing menus to the left */
+
+    .submenu.opens-left > .submenu-content {
+        left: auto;
+        right: 100%;
+    }
+
+    .nav-dropdown.align-right > .dropdown-menu {
+        left: auto;
+        right: 0;
+    }
+}
+
+/* Mobile navigation */
+
+@media (max-width: 600px) {
+
+    .nav-dropdown {
+        width: 100%;
+    }
+
+    .nav-drop-btn {
+        width: 100%;
+        padding: 8px 0;
+        justify-content: space-between;
+    }
+
+    .dropdown-menu,
+    .submenu-content {
+        position: static;
+        display: none;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 4px 0 4px 12px;
+        background: #faf9fd;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .nav-dropdown.open > .dropdown-menu {
+        display: block;
+    }
+
+    .submenu.open > .submenu-content {
+        display: block;
+    }
+
+    .dropdown-menu a,
+    .submenu-content a,
+    .dropdown-menu .submenu-toggle,
+    .submenu-content .submenu-toggle {
+        padding: 11px 12px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .submenu-content {
+        padding-left: 12px;
+        background: #f5f3fa;
+    }
+}
