@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== Primary SEO ===== -->
+<title>CS403P Assignment 02  Guidance use in your own words | PerYaniLabs</title>
+<meta name="description" content="Complete solution for CS403P Database Management System Assignment No. 02 (Fall 2026). Includes CREATE TABLE queries for Departments and Employees, 25 employee INSERT statements, and SQL queries for total employees, highest salary, and department-wise average salary in MS-SQL Server.">
+<meta name="keywords" content="CS403P, CS403P Assignment 02, Database Management System, VU assignment solution, MS SQL Server, Departments table, Employees table, SQL queries, COUNT, MAX, AVG, GROUP BY, FOREIGN KEY, PRIMARY KEY, Fall 2026, Virtual University, PerYaniLabs">
+<meta name="author" content="PerYaniLabs">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+
+<!-- ===== Canonical ===== -->
+<link rel="canonical" href="https://peryanilabs.com/cs403/cs403-assignment-02-solution.html">
+
+<!-- ===== Open Graph (Facebook / LinkedIn) ===== -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="CS403P Assignment 02 Solution – Employee Management System (SQL Server)">
+<meta property="og:description" content="Complete Fall 2026 CS403P Assignment 02 solution: database creation, Departments & Employees tables, 25 employee records, and SQL queries for total employees, highest salary, and department-wise average salary.">
+<meta property="og:url" content="https://peryanilabs.com/cs403p-assignment-02-solution">
+<meta property="og:site_name" content="PerYaniLabs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://peryanilabs.com/images/cs403p-assignment-02-cover.png">
+<meta property="og:image:alt" content="CS403P Assignment 02 Solution Cover – PerYaniLabs">
+
+<!-- ===== Twitter Card ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CS403P Assignment 02 Solution – Employee Management System (SQL Server)">
+<meta name="twitter:description" content="Complete Fall 2026 CS403P Assignment 02 solution with SQL Server code, 25 employee records, and required queries.">
+<meta name="twitter:image" content="https://peryanilabs.com/images/cs403p-assignment-02-cover.png">
+<meta name="twitter:site" content="@peryanilabs">
+
+<!-- ===== Structured Data (JSON-LD) ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "CS403P Assignment 02 Solution – Employee Management System (SQL Server)",
+  "description": "Complete solution for CS403P Database Management System Assignment No. 02 (Fall 2026) covering CREATE TABLE, INSERT, and SELECT queries in MS-SQL Server.",
+  "author": {
+    "@type": "Organization",
+    "name": "PerYaniLabs",
+    "url": "https://peryanilabs.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PerYaniLabs",
+    "url": "https://peryanilabs.com"
+  },
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "en",
+  "keywords": "CS403P, Assignment 02, Database Management System, SQL Server, Employees, Departments, COUNT, MAX, AVG, GROUP BY",
+  "articleSection": "Database Management System",
+  "about": {
+    "@type": "Thing",
+    "name": "SQL Server Database Assignment"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://peryanilabs.com/cs403/cs403-assignment-02-solution.html"
+  }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --accent: #1d4ed8;
+    --accent-light: #dbeafe;
+    --border: #e5e7eb;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --success: #059669;
+    --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 .4rem; font-size: 1.8rem; }
+  header p { margin: 0; opacity: .9; font-size: .95rem; }
+  .container {
+    max-width: 980px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: .5rem;
+  }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: .88rem;
+    line-height: 1.55;
+    margin: .75rem 0;
+  }
+  code { font-family: "Consolas", "Courier New", monospace; }
+  .inline-code {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: .1rem .35rem;
+    border-radius: 4px;
+    font-size: .88em;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: .75rem 0;
+    font-size: .92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: .55rem .75rem;
+    text-align: left;
+  }
+  th {
+    background: var(--accent-light);
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  tbody tr:nth-child(even) { background: #f9fafb; }
+  .note {
+    background: #fffbeb;
+    border-left: 4px solid var(--warn);
+    padding: .75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+    font-size: .92rem;
+  }
+  .success-note {
+    background: #ecfdf5;
+    border-left-color: var(--success);
+  }
+  ul.checklist { list-style: none; padding-left: 0; }
+  ul.checklist li {
+    padding: .5rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: .5rem;
+    background: #fafafa;
+  }
+  ul.checklist li::before {
+    content: "☐ ";
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: #1e3a8a;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+    margin-left: .35rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    padding: 2rem 1rem 3rem;
+  }
+  @media print {
+    body { background: #fff; }
+    .card { box-shadow: none; break-inside: avoid; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CS403 – Database Management System</h1>
+  <p>Assignment No. 02 Guidance use your own words </p>
+</header>
+
+<div class="container">
+
+  <!-- Scenario -->
+  <div class="card">
+    <h2>Scenario</h2>
+    <p>A software company wants to develop an <strong>Employee Management System</strong>. The company has multiple departments, and each department can have several employees. Every employee must belong to exactly one department.</p>
+    <p>Create two related tables, <strong>Departments</strong> and <strong>Employees</strong>, using <code>CREATE TABLE</code> queries in <strong>Microsoft SQL Server</strong> where <code class="inline-code">Name</code> is the database name.</p>
+  </div>
+
+  <!-- Table 1 -->
+  <div class="card">
+    <h2>Table 1: Departments</h2>
+    <table>
+      <thead>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DepartmentID</td><td>INT</td><td>PRIMARY KEY</td></tr>
+        <tr><td>DepartmentName</td><td>VARCHAR(50)</td><td>NOT NULL, UNIQUE</td></tr>
+        <tr><td>Location</td><td>VARCHAR(40)</td><td>NOT NULL, DEFAULT 'Head Office'</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table 2 -->
+  <div class="card">
+    <h2>Table 2: Employees</h2>
+    <table>
+      <thead>
+        <tr><th>Column Name</th><th>Data Type</th><th>Constraints</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>EmployeeID</td><td>INT</td><td>PRIMARY KEY</td></tr>
+        <tr><td>EmployeeName</td><td>VARCHAR(60)</td><td>NOT NULL</td></tr>
+        <tr><td>DepartmentID</td><td>INT</td><td>NOT NULL, FOREIGN KEY</td></tr>
+        <tr><td>Salary</td><td>DECIMAL(10,2)</td><td>NOT NULL, CHECK (Salary &gt; 0)</td></tr>
+        <tr><td>EmploymentStatus</td><td>VARCHAR(10)</td><td>NOT NULL, DEFAULT 'Active'</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="card">
+    <h2>Step 1: Create the Database</h2>
+<pre><code>CREATE DATABASE Name;
+GO
+USE Name;
+GO</code></pre>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="card">
+    <h2>Step 2: Create the Departments Table</h2>
+<pre><code>CREATE TABLE Departments (
+    DepartmentID   INT PRIMARY KEY,
+    DepartmentName VARCHAR(50) NOT NULL UNIQUE,
+    Location       VARCHAR(40) NOT NULL DEFAULT 'Head Office'
+);</code></pre>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="card">
+    <h2>Step 3: Create the Employees Table</h2>
+<pre><code>CREATE TABLE Employees (
+    EmployeeID       INT PRIMARY KEY,
+    EmployeeName     VARCHAR(60) NOT NULL,
+    DepartmentID     INT NOT NULL,
+    Salary           DECIMAL(10,2) NOT NULL CHECK (Salary &gt; 0),
+    EmploymentStatus VARCHAR(10) NOT NULL DEFAULT 'Active',
+    CONSTRAINT FK_Employees_Departments FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+);</code></pre>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="card">
+    <h2>Step 4: Insert Existing Departments (10, 20, 30, 40)</h2>
+<pre><code>INSERT INTO Departments (DepartmentID, DepartmentName, Location)
+VALUES
+(10, 'HR',        'Head Office'),
+(20, 'IT',        'Head Office'),
+(30, 'Finance',   'Head Office'),
+(40, 'Marketing', 'Head Office');</code></pre>
+    <div class="note">Department names/locations can be adjusted, but IDs 10, 20, 30, and 40 must exist as per the assignment.</div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="card">
+    <h2>Step 5: Insert 25 Employees</h2>
+    <p>This includes the 8 sample rows from the assignment plus 17 additional rows. <strong>Replace <code class="inline-code">XXXX</code> with the last four digits of your VU ID and <code class="inline-code">Your Name</code> with your actual name.</strong></p>
+<pre><code>INSERT INTO Employees (EmployeeID, EmployeeName, DepartmentID, Salary, EmploymentStatus)
+VALUES
+(101, 'Ayesha Khan',   10, 72000.00, 'Active'),
+(102, 'Bilal Ahmed',   20, 55000.00, 'Active'),
+(103, 'Sara Ali',      10, 68000.00, 'Active'),
+(104, 'Hamza Raza',    30, 82000.00, 'Active'),
+(105, 'Fatima Noor',   20, 62000.00, 'Active'),
+(106, 'Usman Tariq',   30, 75000.00, 'Active'),
+(107, 'Mariam Iqbal',  10, 80000.00, 'Active'),
+(108, 'Danish Malik',  30, 48000.00, 'Inactive'),
+-- Additional 17 rows to reach 25 total:
+(109, 'Ahsan Javed',    20, 60000.00, 'Active'),
+(110, 'Bushra Malik',   10, 71000.00, 'Active'),
+(111, 'Daniyal Shah',   30, 90000.00, 'Active'),
+(112, 'Eman Riaz',      40, 52000.00, 'Active'),
+(113, 'Faizan Ahmed',   20, 58000.00, 'Active'),
+(114, 'Gulnaz Fatima',  40, 65000.00, 'Active'),
+(115, 'Hassan Raza',    30, 77000.00, 'Active'),
+(116, 'Iqra Nadeem',    10, 83000.00, 'Active'),
+(117, 'Jawad Akhtar',   20, 56000.00, 'Inactive'),
+(118, 'Kiran Shahid',   40, 61000.00, 'Active'),
+(119, 'Laiba Anwar',    30, 88000.00, 'Active'),
+(120, 'Muneeb Tariq',   10, 74000.00, 'Active'),
+(121, 'Noor Ul Ain',    20, 63000.00, 'Active'),
+(122, 'Owais Rehman',   40, 57000.00, 'Active'),
+(123, 'Pakeeza Noor',   30, 79000.00, 'Active'),
+(124, 'Qasim Ali',      10, 69000.00, 'Active'),
+(XXXX, 'Your Name',     20, 66000.00, 'Active');</code></pre>
+    <div class="note"><strong>Important:</strong> Replace <code class="inline-code">XXXX</code> with the last four numerical digits of your VU ID (e.g., BC1234567 → 4567). Ensure it does not collide with an existing EmployeeID.</div>
+  </div>
+
+  <!-- Question a -->
+  <div class="card">
+    <h2>Question (a) <span class="badge">7 Marks</span></h2>
+    <p><strong>Requirement:</strong> Display the total number of employees and the highest salary recorded in the Employees table. Use column aliases <code class="inline-code">TotalEmployees</code> and <code class="inline-code">HighestSalary</code>.</p>
+<pre><code>SELECT
+    COUNT(*)    AS TotalEmployees,
+    MAX(Salary) AS HighestSalary
+FROM Employees;</code></pre>
+    <h3>Expected Result</h3>
+    <table>
+      <thead><tr><th>TotalEmployees</th><th>HighestSalary</th></tr></thead>
+      <tbody><tr><td>25</td><td>90000.00</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Question b -->
+  <div class="card">
+    <h2>Question (b) <span class="badge">7 Marks</span></h2>
+    <p><strong>Requirement:</strong> Display each DepartmentID, the number of employees in that department, and their average salary. Use aliases <code class="inline-code">TotalEmployees</code> and <code class="inline-code">AverageSalary</code>.</p>
+<pre><code>SELECT
+    DepartmentID,
+    COUNT(*)    AS TotalEmployees,
+    AVG(Salary) AS AverageSalary
+FROM Employees
+GROUP BY DepartmentID
+ORDER BY DepartmentID;</code></pre>
+    <h3>Expected Result</h3>
+    <table>
+      <thead><tr><th>DepartmentID</th><th>TotalEmployees</th><th>AverageSalary</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>7</td><td>73857.142857</td></tr>
+        <tr><td>20</td><td>7</td><td>59285.714286</td></tr>
+        <tr><td>30</td><td>7</td><td>78428.571429</td></tr>
+        <tr><td>40</td><td>4</td><td>58750.000000</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Exact averages depend on your inserted rows. For cleaner output, use <code class="inline-code">ROUND(AVG(Salary), 2) AS AverageSalary</code>.</div>
+  </div>
+
+  <!-- Screenshots checklist -->
+  <div class="card">
+    <h2>Submission Checklist <span class="badge">Required Screenshots</span></h2>
+    <ul class="checklist">
+      <li><strong>a.</strong> Database and table names implemented in MS-SQL Server <span class="badge">3 Marks</span></li>
+      <li><strong>b.</strong> Employee table with 25 entries including your VU ID and name <span class="badge">3 Marks</span></li>
+      <li><strong>c.</strong> Question (a) query written in SQL Server and result <span class="badge">7 Marks</span></li>
+      <li><strong>d.</strong> Question (b) query written in SQL Server and result <span class="badge">7 Marks</span></li>
+    </ul>
+    <div class="note success-note">Submit your final document in <strong>.doc / .docx</strong> format only. PDFs, images, ZIP/RAR files will not be accepted.</div>
+  </div>
+
+  <!-- Verification -->
+  <div class="card">
+    <h2>Optional Verification Queries</h2>
+<pre><code>-- Confirm 25 rows
+SELECT COUNT(*) AS RowCount FROM Employees;
+
+-- Confirm your entry exists
+SELECT * FROM Employees WHERE EmployeeID = XXXX;
+
+-- Confirm default location
+INSERT INTO Departments (DepartmentID, DepartmentName)
+VALUES (50, 'Testing');
+SELECT * FROM Departments WHERE DepartmentID = 50;  -- Location = 'Head Office'</code></pre>
+  </div>
+
+</div>
+
+<footer>
+  CS403P – Database Management System · Assignment 02 Solution · Fall 2026 · PerYaniLabs
+</footer>
+
+</body>
+</html>
